@@ -1,5 +1,9 @@
 # xoga — 高性能极低内存代理节点后端
 
+> **EnixC 的 Docker 镜像**　运行 `docker pull ghcr.io/enixc/xoga:latest`，支持 Linux AMD64 和 ARM64。
+> [同步与构建](https://github.com/EnixC/xoga/actions/workflows/sync-docker.yml) 每小时检查 [上游 main](https://github.com/xmg665/xoga/tree/main)，合并源码并保留本仓库的工作流。镜像使用上游原始提交，测试和双架构版本检查通过后才更新 `latest`。可按 `sha-<上游提交前 12 位>` 选取历史版本。
+> 同步冲突时请检查运行记录。手动运行可立即检查，勾选 Rebuild 可重建同一提交。下方非 Docker 安装脚本仍使用上游正式版。
+
 `xoga` 是参考 `soga` 部署与运维操作习惯、使用纯 **Go** 从零重构的开源轻量级多协议节点后端，原生对接 **V2Board / NewV2Board / Xboard (`UniProxy`)** 与 **SSPanel-UIM / SSPanel-Metron (`mod_mu`)** 面板，针对 **CPU 与常驻内存** 进行了深度工程级优化。
 
 ---
@@ -101,7 +105,7 @@ docker run -d \
   -e webapi_key=your_mu_key \
   -e proxy_protocol=true \
   -v /etc/sg/aomen.toml:/etc/soga/routes.toml \
-  ghcr.io/xmg665/xoga:latest
+  ghcr.io/enixc/xoga:latest
 ```
 更多 `docker-compose.yml`、多开实例（`xoga new`）与迁移示例请阅读 👉 **[docs/DOCKER_AND_SCRIPT_GUIDE.md](docs/DOCKER_AND_SCRIPT_GUIDE.md)**。
 

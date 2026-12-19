@@ -104,7 +104,7 @@ xoga list
 
 ## 第二部分：Docker 与 Docker Compose 部署教程
 
-`xoga` 官方镜像体积极小（Alpine 基础镜像 + 纯静态二进制仅 **~14 MB**），且原生内置 `IS_DOCKER=true` 模式，**可直接无缝替换 `vaxilu/soga` 容器启动命令**。
+以下示例使用 EnixC 从上游 main 构建的镜像，默认启用 `IS_DOCKER=true`。
 
 ### 方式 1：`docker run` 纯环境变量启动（100% 兼容 `vaxilu/soga` 命令与挂载路径）
 
@@ -125,7 +125,7 @@ docker run -d \
   -e proxy_protocol=true \
   -e v2ray_reduce_memory=true \
   -v /etc/sg/aomen.toml:/etc/soga/routes.toml \
-  ghcr.io/xmg665/xoga:latest
+  ghcr.io/enixc/xoga:latest
 ```
 
 > **多节点容器提示**：环境变量 `-e node_id=781,782,783,784` 同样支持单容器同时聚合运行数十个节点！
@@ -146,7 +146,7 @@ docker run -d \
   --net host \
   --ulimit nofile=1048576:1048576 \
   -v /etc/xoga:/etc/xoga \
-  ghcr.io/xmg665/xoga:latest run -c /etc/xoga/xoga.conf
+  ghcr.io/enixc/xoga:latest run -c /etc/xoga/xoga.conf
 ```
 
 ---
@@ -158,7 +158,7 @@ docker run -d \
 ```yaml
 services:
   xoga:
-    image: ghcr.io/xmg665/xoga:latest
+    image: ghcr.io/enixc/xoga:latest
     container_name: xoga-node
     restart: always
     network_mode: host
